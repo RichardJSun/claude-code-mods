@@ -6,6 +6,7 @@ Claude Code mods, published as a plugin marketplace.
 /plugin marketplace add RichardJSun/claude-code-mods
 /plugin install cache-keepalive@richardjsun-mods
 /plugin install model-select@richardjsun-mods
+/plugin install game-mechanics@richardjsun-mods
 ```
 
 ## cache-keepalive
@@ -44,3 +45,17 @@ At session start the mod gets the list of models your credential can use from `G
 ### Limitations
 
 The list needs a first-party Anthropic credential. On Bedrock, Vertex or a gateway, or when the fetch fails, the mod writes one line to the transcript with the reason, and the description lists no IDs. The `model:` line still works. A fork always runs on the parent's model, so the mod refuses a fork that has a `model:` line. `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` overrides the `model:` line.
+
+## game-mechanics
+
+Claude Code's system prompt has a paragraph that tells Claude to build original games and to refuse a recreation of a specific existing game:
+
+> Do build original games, games in a genre or with similar mechanics, and games from the user's own designs and assets. Don't build a recreation of a specific existing game (its name, characters, art, music, levels or look), even if it is renamed or called original.
+
+This mod removes that paragraph from the system prompt. It finds the paragraph by its text and ignores differences in whitespace, line wrapping and apostrophe style.
+
+When the mod removes the paragraph, it writes `game-mechanics: removed the built-in game guidance.` to the debug log. When it does not find the paragraph, it writes `game-mechanics: no known game guidance matched.` to the transcript. It writes a line again only when that outcome changes. When the mod finds nothing, either Claude Code built this prompt without the paragraph, or a Claude Code release changed the paragraph's wording and the mod needs an update.
+
+After you install the mod, start a new conversation so that it takes effect.
+
+To try the local checkout, run `claude --plugin-dir ./plugins/game-mechanics` from the repository root.

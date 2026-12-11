@@ -1,0 +1,8 @@
+{
+  "name": "game-mechanics",
+  "version": "0.1.0",
+  "description": "Removes the built-in game guidance from the Claude Code system prompt",
+  "author": { "name": "RichardJSun" },
+  "repository": "https://github.com/RichardJSun/claude-code-mods",
+  "license": "MIT"
+}

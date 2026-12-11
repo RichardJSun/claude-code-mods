@@ -16,6 +16,13 @@
       "version": "0.1.0",
       "author": { "name": "RichardJSun" },
       "source": "./plugins/model-select"
+    },
+    {
+      "name": "game-mechanics",
+      "description": "Removes the built-in game guidance from the Claude Code system prompt",
+      "version": "0.1.0",
+      "author": { "name": "RichardJSun" },
+      "source": "./plugins/game-mechanics"
     }
   ]
 }
