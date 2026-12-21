@@ -48,14 +48,16 @@ The list needs a first-party Anthropic credential. On Bedrock, Vertex or a gatew
 
 ## game-mechanics
 
-Claude Code's system prompt has a paragraph that tells Claude to build original games and to refuse a recreation of a specific existing game:
+This mod removes the paragraph in Claude Code's system prompt that tells Claude to build original games and not to recreate a specific existing game. Claude Code 2.1.354 contains two wordings of that paragraph, and the mod removes whichever ones the prompt has:
 
 > Do build original games, games in a genre or with similar mechanics, and games from the user's own designs and assets. Don't build a recreation of a specific existing game (its name, characters, art, music, levels or look), even if it is renamed or called original.
 
-This mod removes that paragraph from the system prompt. It finds the paragraph by its text and ignores differences in whitespace, line wrapping and apostrophe style.
+> If asked to build a copy of someone else's video game from scratch, make an original game instead, with its own name, characters, art, levels, and music. If asked to draw someone else's copyrighted character (e.g., from a film or book) from scratch, draw an original character instead. Either way, tell the user up front.
 
-When the mod removes the paragraph, it writes `game-mechanics: removed the built-in game guidance.` to the debug log. When it does not find the paragraph, it writes `game-mechanics: no known game guidance matched.` to the transcript. It writes a line again only when that outcome changes. When the mod finds nothing, either Claude Code built this prompt without the paragraph, or a Claude Code release changed the paragraph's wording and the mod needs an update.
+The second wording also covers drawing copyrighted characters and telling the user up front about the change, so that guidance goes too.
 
 After you install the mod, start a new conversation so that it takes effect.
 
-To try the local checkout, run `claude --plugin-dir ./plugins/game-mechanics` from the repository root.
+The mod finds the paragraph by its exact words. If the conversation shows `game-mechanics: no known game guidance matched.`, the mod changed nothing. Some prompts do not have the paragraph, and then the message is harmless. On a Claude Code version later than 2.1.354, it can also mean that the wording changed and the mod needs an update. When the mod does remove the paragraph, it says so only in the debug log, which `claude --debug` turns on.
+
+To try the mod without installing it, clone this repository and run `claude --plugin-dir ./plugins/game-mechanics` from its root.

@@ -35,3 +35,11 @@ test('removes the paragraph from the composed prompt and reports changes in matc
   expect(logs.at(-1)).toBe('game-mechanics: removed the built-in game guidance.')
   expect(shown).toEqual([logs[1]])
 })
+
+test('removes the copy-of-a-game wording', async ($, on) => {
+  const copyGuidance = "If asked to build a copy of someone else's video game from scratch, make an original game instead, with its own name, characters, art, levels, and music. If asked to draw someone else's copyrighted character (e.g., from a film or book) from scratch, draw an original character instead. Either way, tell the user up front."
+  on('ui.log', () => ({ value: undefined }))
+  on('prompt.compose', () => ({ sections: [security, { ...game, text: 'Before\n\n' + copyGuidance + '\n\nAfter' }] }))
+  const prompt = await $.prompt.compose({ promptModel: 'opus', outputStyle: null, tools: [], traits: [], surfaces: [] } as never)
+  expect(prompt.sections).toEqual([security, { ...game, text: 'Before\n\nAfter' }])
+})

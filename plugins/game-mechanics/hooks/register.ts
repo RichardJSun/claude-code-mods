@@ -1,10 +1,14 @@
 import type { Register } from 'claude-code'
 
-const BUILT_IN_GAME_GUIDANCE = "Do build original games, games in a genre or with similar mechanics, and games from the user's own designs and assets. Don't build a recreation of a specific existing game (its name, characters, art, music, levels or look), even if it is renamed or called original."
-const guidancePattern = BUILT_IN_GAME_GUIDANCE
+// Claude Code ships more than one wording
+const BUILT_IN_GAME_GUIDANCE = [
+  "Do build original games, games in a genre or with similar mechanics, and games from the user's own designs and assets. Don't build a recreation of a specific existing game (its name, characters, art, music, levels or look), even if it is renamed or called original.",
+  "If asked to build a copy of someone else's video game from scratch, make an original game instead, with its own name, characters, art, levels, and music. If asked to draw someone else's copyrighted character (e.g., from a film or book) from scratch, draw an original character instead. Either way, tell the user up front.",
+]
+const guidancePattern = '(?:' + BUILT_IN_GAME_GUIDANCE.map(text => text
   .replace(/[.*+?^\$\{\}()|[\]\\]/g, '\\$&')
   .replaceAll(' ', '\\s+')
-  .replaceAll("'", "['’]")
+  .replaceAll("'", "['’]")).join('|') + ')'
 // Takes one blank line after the paragraph too, so that removing it leaves no doubled gap
 const paragraph = new RegExp('^[\\t ]*' + guidancePattern + '[\\t ]*(?:\\r?\\n(?:[\\t ]*\\r?\\n)?|$)', 'gm')
 
